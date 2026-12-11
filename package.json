@@ -1,0 +1,23 @@
+{
+  "name": "hifzh-world",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/client",
+    "apps/server"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "npm run dev -w apps/client",
+    "dev:server": "npm run dev -w apps/server",
+    "build": "npm run build -w apps/client",
+    "preview": "npm run preview -w apps/client",
+    "typecheck": "npm run typecheck -w apps/client && npm run typecheck -w apps/server",
+    "test": "npm run test -w apps/client && npm run test -w apps/server",
+    "soal": "tsx tools/import-questions.ts",
+    "test:db": "bash supabase/tests/run.sh",
+    "test:e2e": "node apps/client/e2e/run.cjs"
+  }
+}

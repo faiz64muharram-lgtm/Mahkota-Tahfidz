@@ -1,0 +1,37 @@
+{
+  "albums": [
+    {
+      "id": "muhammad-al-muqit",
+      "title": "Album Muhammad Al-Muqit",
+      "folder": "muhammad-al-muqit",
+      "tracks": [
+        {
+          "title": "Muhammad Al-Muqit - Track 1",
+          "file": "track1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "ahmed-bukhatir",
+      "title": "Album Ahmed Bukhatir",
+      "folder": "ahmed-bukhatir",
+      "tracks": [
+        {
+          "title": "Ahmed Bukhatir - Track 1",
+          "file": "track1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "maher-zain",
+      "title": "Maher Zain",
+      "folder": "maher-zain",
+      "tracks": [
+        {
+          "title": "Maher Zain - Track 1",
+          "file": "track1.mp3"
+        }
+      ]
+    }
+  ]
+}
