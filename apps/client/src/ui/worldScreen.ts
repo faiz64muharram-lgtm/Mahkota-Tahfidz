@@ -34,6 +34,7 @@ import { loadSettings, saveSettings } from '../audio/settings.ts';
 import { POOL } from '../world/map.ts';
 import type { Screen } from './gameScreens.ts';
 import { createAdminPanel } from './adminPanel.ts';
+import { fullscreenSupported, isFullscreen, onFullscreenChange, toggleFullscreen } from './fullscreen.ts';
 import { NO_ADMIN } from '../world/adminMode.ts';
 import { createSocialHud } from './worldSocial.ts';
 
@@ -197,15 +198,44 @@ export function showWorld(root: HTMLElement, options: {
   const interact = button('', 'interact', useInteract);
   interact.hidden = true;
   const help = el('p', { class: 'world-help' }, 'WASD: jalan · Shift: lari · Spasi: lompat · E: duduk/berdiri · Q: emote · Enter: chat · Mouse: kamera');
+  // ---- menu HUD: di layar kecil semua tombol masuk satu laci agar tidak tabrakan; di layar lebar tampil sebagai baris.
+  const toast = el('p', { class: 'world-toast', role: 'status' });
+  toast.hidden = true;
+  let toastTimer = 0;
+  function showToast(text: string) {
+    toast.textContent = text; toast.hidden = false;
+    window.clearTimeout(toastTimer); toastTimer = window.setTimeout(() => { toast.hidden = true; }, 5200);
+  }
+  const fsButton = button('', 'chip fs-toggle', () => {
+    if (!fullscreenSupported()) { showToast('iPhone tidak mengizinkan layar penuh dari web. Ketuk Bagikan lalu "Tambah ke Layar Utama", buka dari ikonnya untuk tampilan penuh.'); return; }
+    void toggleFullscreen().then((ok) => { if (!ok) showToast('Browser menolak layar penuh. Coba lagi.'); });
+  });
+  function syncFs() {
+    const on = isFullscreen();
+    fsButton.textContent = on ? '⤡' : '⛶';
+    fsButton.setAttribute('aria-label', on ? 'Keluar layar penuh' : 'Layar penuh');
+    fsButton.title = on ? 'Keluar layar penuh' : 'Layar penuh';
+    fsButton.setAttribute('aria-pressed', String(on));
+  }
+  syncFs();
+  const stopFsWatch = onFullscreenChange(syncFs);
+  const menuButton = button('☰ Menu', 'chip menu-toggle', () => setMenu(!box.classList.contains('menu-open')), { 'aria-expanded': 'false', 'aria-controls': 'hud-menu' });
+  function setMenu(open: boolean) { box.classList.toggle('menu-open', open); menuButton.setAttribute('aria-expanded', String(open)); }
+  const socialBar = hud.elements.find((e) => e.classList.contains('social-bar'))!;
+  const menu = el('div', { class: 'hud-menu', id: 'hud-menu' },
+    socialBar, quests.toggleButton, miniGames.toggleButton, audioPanel.elements[0]!, admin.elements[0]!,
+    button('Kembali ke awal', 'chip', () => { request('respawn'); orbit = defaultOrbit(); }),
+    button('Lobi', 'chip', () => options.onLobby()));
+  // Memilih satu menu menutup laci supaya panel yang terbuka tidak tertimpa.
+  menu.addEventListener('click', (e) => { if (e.target instanceof HTMLButtonElement) setMenu(false); });
   const box = el('div', { class: 'screen screen-world' }, surface,
     el('div', { class: 'world-top' },
-      el('div', {}, zone, nameTag, netStatus),
-      el('div', { class: 'cinema-buttons' },
-        button('Kembali ke awal', 'chip', () => { request('respawn'); orbit = defaultOrbit(); }),
-        quests.toggleButton, miniGames.toggleButton, admin.elements[0]!,
-        button('Lobi', 'chip', () => options.onLobby()))),
+      el('div', { class: 'world-title' }, zone, nameTag, netStatus),
+      el('div', { class: 'hud-right' }, fsButton, menuButton, menu)),
     ...(options.notice ? [el('p', { class: 'world-notice', role: 'alert' }, options.notice)] : []),
-    help, interact, arenaHint, admin.elements[1]!, controls.element, arenaLabelLayer, ...audioPanel.elements, quests.panel, miniGames.panel, ...parkour.elements, ...mading.elements, ...hud.elements, arenaPanel.element);
+    toast, help, interact, arenaHint, admin.elements[1]!, controls.element, arenaLabelLayer, audioPanel.elements[1]!, quests.panel, miniGames.panel, ...parkour.elements, ...mading.elements, ...hud.elements.filter((e) => e !== socialBar), arenaPanel.element);
+  // Ketuk area dunia menutup laci.
+  surface.addEventListener('pointerdown', () => setMenu(false));
   // Setelah diklik, fokus dilepas agar Spasi berarti lompat, bukan menekan tombol itu lagi.
   box.addEventListener('click', (e) => { if (e.detail > 0 && e.target instanceof HTMLButtonElement) e.target.blur(); });
   root.replaceChildren(box);
@@ -215,7 +245,7 @@ export function showWorld(root: HTMLElement, options: {
     if (e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement) return;
     if (e.code === 'Enter' && !(e.target instanceof HTMLButtonElement)) { e.preventDefault(); hud.openChat(); }
     else if (e.code === 'KeyQ') hud.toggleWheel();
-    else if (e.code === 'Escape') { hud.closePanels(); parkour.closeDialog(); quests.close(); miniGames.close(); }
+    else if (e.code === 'Escape') { setMenu(false); hud.closePanels(); parkour.closeDialog(); quests.close(); miniGames.close(); }
     else if (e.code === 'KeyE') useInteract();
     else if (hud.wheelOpen() && /^Digit\d$/.test(e.code)) {
       const emote = EMOTES[(Number(e.code.slice(5)) + 9) % 10];
@@ -297,6 +327,7 @@ export function showWorld(root: HTMLElement, options: {
     stopped = true;
     cancelAnimationFrame(raf);
     window.removeEventListener('keydown', onKey);
+    stopFsWatch(); window.clearTimeout(toastTimer);
     arenaPanel.dispose();
     clearInterval(boardTimer);
     mading.dispose(); audioPanel.dispose(); murottal.dispose(); sfx.dispose();
