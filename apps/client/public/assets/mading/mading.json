@@ -1,14 +1,14 @@
 {
   "photos": [
-    { "file": "", "title": "", "caption": "" },
-    { "file": "", "title": "", "caption": "" },
-    { "file": "", "title": "", "caption": "" },
-    { "file": "", "title": "", "caption": "" },
-    { "file": "", "title": "", "caption": "" },
-    { "file": "", "title": "", "caption": "" },
-    { "file": "", "title": "", "caption": "" },
-    { "file": "", "title": "", "caption": "" },
-    { "file": "", "title": "", "caption": "" },
-    { "file": "", "title": "", "caption": "" }
+    {"file": "hsibs.png", "title": "Pendaftaran mahad", "caption": "Pendaftaran HSI BS", "link": "https://hsiboardingschool.sch.id/"},
+    {"file": "kajiandhuha.png", "title": "Kajian Dhuha", "caption": "Kajian Dhuha Muslimah", "link": "https://www.whatsapp.com/channel/0029Vb51Val4NVipOb4YAE3q/5790"},
+    {"file": "kajiantematik.png", "title": "Kajian Matematik", "caption": "Kajian Matematik untuk Anak-anak", "link": "https://www.instagram.com/p/Deg3mE6h9uv/?utm_source=ig_web_copy_link&cnvx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=="},
+    {"file": "", "title": "", "caption": "", "link": ""},
+    {"file": "", "title": "", "caption": "", "link": ""},
+    {"file": "", "title": "", "caption": "", "link": ""},
+    {"file": "", "title": "", "caption": "", "link": ""},
+    {"file": "", "title": "", "caption": "", "link": ""},
+    {"file": "", "title": "", "caption": "", "link": ""},
+    {"file": "", "title": "", "caption": "", "link": ""}
   ]
 }

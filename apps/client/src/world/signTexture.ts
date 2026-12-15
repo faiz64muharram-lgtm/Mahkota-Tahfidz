@@ -41,7 +41,7 @@ export function drawMading(canvas: HTMLCanvasElement, state: MadingTexState, ima
   ctx.textAlign = 'center'; ctx.fillStyle = '#1f5c4a'; ctx.font = `700 34px ${SANS}`; ctx.fillText('MAHKOTA TAHFIDZ', W / 2, 74);
   ctx.fillStyle = '#3a2a1a'; ctx.font = `700 76px ${SERIF}`; ctx.fillText('MADING', W / 2, 146);
 
-  const slots = state.kind === 'ready' ? state.slots : Array.from({ length: MADING_SLOTS }, () => ({ file: null, title: '', caption: '' }) as MadingSlot);
+  const slots = state.kind === 'ready' ? state.slots : Array.from({ length: MADING_SLOTS }, () => ({ file: null, title: '', caption: '', link: null }) as MadingSlot);
   const cols = 5, cw = W / cols, top = 210, rowH = (H - top - 20) / 2;
   slots.forEach((slot, i) => {
     const col = i % cols, row = Math.floor(i / cols);

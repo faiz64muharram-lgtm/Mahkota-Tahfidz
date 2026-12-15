@@ -5,22 +5,32 @@ export const MADING_DIR = '/assets/mading/';
 export const MADING_URL = `${MADING_DIR}mading.json`;
 export const EMPTY_TEXT = 'Foto belum diisi';
 
-export interface MadingSlot { /** nama berkas di folder mading, null = belum diisi */ file: string | null; title: string; caption: string; }
+export interface MadingSlot { /** nama berkas di folder mading, null = belum diisi */ file: string | null; title: string; caption: string; /** alamat http(s) yang dibuka tombol Putar; null = tanpa link */ link: string | null; }
 
 /** Hanya nama berkas gambar biasa di folder mading (tanpa jalur, tanpa alamat internet). */
 const IMAGE = /^[\w][\w .()\-]{0,100}\.(jpg|jpeg|png|webp|gif|avif)$/i;
+
+/** Hanya alamat http/https yang valid (menolak javascript:, data:, dsb.). Mengembalikan alamat bersih atau null. */
+export function safeLink(value: unknown): string | null {
+  if (typeof value !== 'string') return null;
+  const v = value.trim();
+  if (!v || v.length > 500) return null;
+  try { const u = new URL(v); return u.protocol === 'https:' || u.protocol === 'http:' ? u.href : null; } catch { return null; }
+}
+export const linkHost = (link: string) => { try { return new URL(link).hostname.replace(/^www\./, ''); } catch { return ''; } };
 
 /** Selalu menghasilkan tepat 10 slot; entri kosong, rusak, atau tidak aman dianggap belum diisi. */
 export function parseMading(data: unknown): MadingSlot[] {
   const list = (data as { photos?: unknown })?.photos;
   const items = Array.isArray(list) ? list : [];
   return Array.from({ length: MADING_SLOTS }, (_, i) => {
-    const { file, title, caption } = (items[i] ?? {}) as { file?: unknown; title?: unknown; caption?: unknown };
+    const { file, title, caption, link } = (items[i] ?? {}) as { file?: unknown; title?: unknown; caption?: unknown; link?: unknown };
     const ok = typeof file === 'string' && IMAGE.test(file);
     return {
       file: ok ? file : null,
       title: ok && typeof title === 'string' ? title.trim().slice(0, 60) : '',
       caption: ok && typeof caption === 'string' ? caption.trim().slice(0, 200) : '',
+      link: ok ? safeLink(link) : null,
     };
   });
 }

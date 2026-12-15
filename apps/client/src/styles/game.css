@@ -348,6 +348,9 @@ li.top-3 { background: rgba(205,140,90,.2) !important; border: 1px solid rgba(20
 .mading-photo.big.empty, .mading-photo.big .mading-missing { font-size: 1.1rem; color: #f3ead6; }
 .mading-photo.tiny { aspect-ratio: 1; }
 .mading-photo.tiny.empty { font-size: .5rem; }
+.mading-stage.has-link { cursor: pointer; }
+.mading-play { justify-self: center; width: auto; max-width: 100%; padding: 0 22px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mading-play[hidden] { display: none; }
 .mading-note { margin: 8px 0 0; font-size: .75rem; }
 .mading-modal { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; background: rgba(2,12,9,.78); padding: 12px; }
 .mading-sheet { width: min(640px, 100%); max-height: 100%; overflow-y: auto; display: grid; gap: 8px; padding: 16px; border-radius: 18px; background: rgba(8,36,27,.98); border: 2px solid var(--gold); text-align: center; color: #f3ead6; }
