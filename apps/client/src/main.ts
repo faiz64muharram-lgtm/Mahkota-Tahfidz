@@ -9,6 +9,9 @@ import { toUserMessage } from './database/errors.ts';
 import { gameServerUrl } from './net/serverUrl.ts';
 import { render, type View } from './ui/views.ts';
 import { startLoadingShots } from './ui/loadingShots.ts';
+import { startInstallPrompt } from './ui/installPrompt.ts';
+
+startInstallPrompt();
 
 const panel = document.querySelector<HTMLElement>('#panel')!;
 const canvas = document.querySelector<HTMLCanvasElement>('#scene')!;

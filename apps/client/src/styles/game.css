@@ -495,3 +495,14 @@ html, body { overscroll-behavior: none; }
 
 /* Layar penuh dari PWA / iOS "Tambah ke Layar Utama": hormati area aman (notch). */
 @media (display-mode: standalone), (display-mode: fullscreen) { .fs-toggle { display: none; } }
+
+/* ===== Pilihan install aplikasi ===== */
+#install-choice { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; padding: 16px; background: rgba(3,14,10,.72); backdrop-filter: blur(4px); }
+#install-choice .ic-card { box-sizing: border-box; width: min(380px, 100%); padding: 22px 20px 18px; border-radius: 20px; text-align: center; background: linear-gradient(180deg, #0f3a2b, #0a2419); border: 1px solid rgba(229,196,122,.55); box-shadow: 0 20px 60px rgba(0,0,0,.5); color: #f3ead2; }
+#install-choice .ic-logo { border-radius: 16px; }
+#install-choice h2 { margin: 10px 0 6px; font-size: 1.3rem; color: #f6dd9b; }
+#install-choice p { margin: 0 0 14px; font-size: .9rem; line-height: 1.5; opacity: .9; }
+#install-choice .ic-btn { display: block; width: 100%; min-height: 46px; margin-top: 8px; border-radius: 12px; border: 1px solid rgba(229,196,122,.5); background: rgba(255,255,255,.06); color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+#install-choice .ic-btn.gold { background: linear-gradient(180deg, #f6dd9b, #e5c47a); color: #1c2a1f; border-color: transparent; }
+#install-choice .ic-link { margin-top: 10px; background: none; border: 0; color: #f6dd9b; font: inherit; font-size: .85rem; text-decoration: underline; cursor: pointer; min-height: 36px; }
+#install-choice .ic-hint { margin: 10px 0 0; min-height: 1.2em; font-size: .8rem; color: #cfe9d8; }
