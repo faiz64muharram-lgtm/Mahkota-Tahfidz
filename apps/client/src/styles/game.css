@@ -506,3 +506,14 @@ html, body { overscroll-behavior: none; }
 #install-choice .ic-btn.gold { background: linear-gradient(180deg, #f6dd9b, #e5c47a); color: #1c2a1f; border-color: transparent; }
 #install-choice .ic-link { margin-top: 10px; background: none; border: 0; color: #f6dd9b; font: inherit; font-size: .85rem; text-decoration: underline; cursor: pointer; min-height: 36px; }
 #install-choice .ic-hint { margin: 10px 0 0; min-height: 1.2em; font-size: .8rem; color: #cfe9d8; }
+
+/* ===== Penutup "putar HP" (HP tegak di dalam game) ===== */
+#rotate-hint { display: none; position: fixed; inset: 0; z-index: 9998; place-items: center; padding: 20px; background: rgba(3,14,10,.94); color: #f3ead2; text-align: center; }
+#rotate-hint .rh-card { max-width: 340px; }
+#rotate-hint h2 { margin: 12px 0 6px; color: #f6dd9b; }
+#rotate-hint p { margin: 0 0 14px; font-size: .9rem; line-height: 1.5; opacity: .9; }
+#rotate-hint .rh-ios { font-size: .75rem; opacity: .65; margin-top: 12px; }
+#rotate-hint .ic-btn { display: block; width: 100%; min-height: 46px; border-radius: 12px; border: 0; background: linear-gradient(180deg, #f6dd9b, #e5c47a); color: #1c2a1f; font: inherit; font-weight: 700; cursor: pointer; }
+#rotate-hint .rh-phone { width: 44px; height: 76px; margin: 0 auto; border: 3px solid #f6dd9b; border-radius: 10px; animation: rh-turn 2.4s ease-in-out infinite; }
+@keyframes rh-turn { 0%, 25% { transform: rotate(0); } 60%, 100% { transform: rotate(-90deg); } }
+@media (orientation: portrait) and (pointer: coarse) { body.in-game #rotate-hint { display: grid; } }

@@ -10,8 +10,10 @@ import { gameServerUrl } from './net/serverUrl.ts';
 import { render, type View } from './ui/views.ts';
 import { startLoadingShots } from './ui/loadingShots.ts';
 import { startInstallPrompt } from './ui/installPrompt.ts';
+import { startLandscapeMode } from './ui/landscape.ts';
 
 startInstallPrompt();
+startLandscapeMode();
 
 const panel = document.querySelector<HTMLElement>('#panel')!;
 const canvas = document.querySelector<HTMLCanvasElement>('#scene')!;

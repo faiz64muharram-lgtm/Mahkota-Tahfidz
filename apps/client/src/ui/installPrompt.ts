@@ -2,6 +2,7 @@
 // Catatan jujur: browser TIDAK boleh memasang aplikasi diam-diam. Android selalu menampilkan konfirmasi sistem
 // ("Pasang?") dan, untuk file APK, izin "pasang dari sumber ini". Sisanya (unduh + pasang) berjalan dari satu ketukan.
 import { isStandalone } from './fullscreen.ts';
+import { enterImmersive, isTouchDevice } from './landscape.ts';
 
 interface InstallEvent extends Event { prompt(): Promise<void>; userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>; }
 
@@ -63,7 +64,7 @@ function openChoice(): void {
   wrap.addEventListener('click', async (ev) => {
     const act = (ev.target as HTMLElement).closest<HTMLElement>('[data-act]')?.dataset.act;
     if (!act) return;
-    if (act === 'browser') return close(true);
+    if (act === 'browser') { close(true); if (isTouchDevice()) void enterImmersive(); return; }
     if (act === 'apk') return downloadApk();
     if (act === 'install') {
       if (deferred) {
